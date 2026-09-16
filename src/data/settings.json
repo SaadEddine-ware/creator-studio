@@ -1,0 +1,16 @@
+{
+  "creator": {
+    "name": "1BlackOnline",
+    "channelUrl": "https://youtube.com/@Black.Online",
+    "channelHandle": "@Black.Online",
+    "youtubeUrl": "https://youtube.com/@Black.Online",
+    "facebookUrl": "https://facebook.com/blackonline2",
+    "instagramUrl": "https://instagram.com/1blackonline",
+    "tiktokUrl": "https://tiktok.com/@1blackonline",
+    "language": "darija",
+    "country": "Morocco"
+  },
+  "youtubeApiKey": "",
+  "ollamaHost": "http://localhost:11434",
+  "ollamaModel": "llama3.2"
+}

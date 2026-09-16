@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0a;
+  --color-surface: #111111;
+  --color-sidebar: #0d0d0d;
+  --color-border: #1c1c1c;
+  --color-burgundy: #8B2252;
+  --color-burgundy-hover: #A0325F;
+  --color-burgundy-light: #6B1A3E;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #777777;
+  --color-success: #4a7c59;
+  --color-error: #8B3A3A;
+  --color-info: #4a6a8B;
+  --font-sans: var(--font-inter), "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/bg.png") center/cover no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* Dock arc positioning using CSS trigonometric functions */
+.dock-item {
+  --angle: calc(180deg - (180deg / (var(--total) - 1)) * var(--i));
+  --radius: 130px;
+  /* Collapsed: centered, invisible, no pointer */
+  transform: translateX(0) translateY(0) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+  transition-delay: 0ms;
+}
+
+/* Expanded: items fly to arc positions with stagger */
+.dock-expanded .dock-item {
+  transform:
+    translateX(calc(cos(var(--angle)) * var(--radius)))
+    translateY(calc(sin(var(--angle)) * var(--radius) * -1))
+    scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: calc(var(--i) * 55ms);
+}
+
+/* Hover when expanded */
+.dock-expanded .dock-item:hover {
+  transform:
+    translateX(calc(cos(var(--angle)) * var(--radius)))
+    translateY(calc(sin(var(--angle)) * var(--radius) * -1))
+    scale(1.18);
+}
+
+/* Collapse: items return to center quickly, reverse stagger */
+.dock-item {
+  transition-delay: calc((var(--total) - 1 - var(--i)) * 30ms);
+}
+
+.dock-expanded .dock-item {
+  transition-delay: calc(var(--i) * 55ms);
+}
+
+/* Tooltip */
+.dock-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.dock-item:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
