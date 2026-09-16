@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, useCallback } from "react";
 import {
   Users,
@@ -97,12 +98,12 @@ export default function DashboardPage() {
             Add your YouTube API key in Settings to see real analytics, video
             data, and AI-powered insights.
           </p>
-          <a
+          <Link
             href="/settings"
             className="rounded-lg bg-burgundy px-6 py-2.5 text-sm font-medium text-background transition-colors hover:bg-burgundy-hover"
           >
             Go to Settings
-          </a>
+          </Link>
         </div>
       ) : loading ? (
         /* Loading State */
